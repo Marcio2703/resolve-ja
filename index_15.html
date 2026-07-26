@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Resolve Já — recupere seu dinheiro</title>
+<style>
+  :root{
+    --bg:#0f1720; --panel:#151f2b; --panel2:#1b2836; --line:#26374a;
+    --ink:#eaf1f8; --mut:#93a6b8; --brand:#2ee6a6; --brand2:#12b98a;
+    --warn:#ffb020; --accent:#4aa8ff; --danger:#ff6b6b; --radius:16px;
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{overscroll-behavior-y:none}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1000px 500px at 80% -10%,#183042 0,transparent 60%),var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:var(--accent)}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 15px calc(96px + var(--safe-b))}
+  .demobar{background:linear-gradient(90deg,#2a1c00,#3a2600);border:1px solid #5a3d00;color:#ffce7a;
+    font-size:12.5px;padding:8px 12px;border-radius:10px;text-align:center;margin-bottom:12px}
+  header.top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+    display:grid;place-items:center;font-weight:800;color:#052018;font-size:22px;flex:0 0 auto}
+  h1.brand{font-size:22px;margin:0;letter-spacing:-.3px}
+  .tag{font-size:12.5px;color:var(--mut)}
+  .stepper{display:flex;gap:6px;margin:16px 0 18px}
+  .stepper .s{flex:1;height:6px;border-radius:99px;background:var(--line)}
+  .stepper .s.on{background:linear-gradient(90deg,var(--brand),var(--brand2))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+  .card h2{margin:0 0 4px;font-size:18px}
+  .card p.sub{margin:0 0 14px;color:var(--mut);font-size:14px}
+  label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+  input,textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    border-radius:12px;padding:14px;font-size:16px;font-family:inherit}
+  textarea{min-height:120px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:11px 15px;border-radius:99px;
+    font-size:15px;cursor:pointer;transition:.15s}
+  .chip:active{transform:scale(.97)}
+  .chip.sel{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#052018;border-color:transparent;font-weight:600}
+  .btn{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#052018;border:none;border-radius:12px;
+    padding:15px 20px;font-size:16px;font-weight:700;cursor:pointer;transition:.12s;width:100%}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.45}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
+  .btn.sm{width:auto;padding:12px 16px;font-size:14px}
+  .actions{display:flex;gap:10px;margin-top:18px}
+  .actions .btn{flex:1}
+  .voicewrap{position:relative}
+  .mic{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);cursor:pointer;font-size:18px;display:grid;place-items:center}
+  .mic.rec{background:var(--danger);border-color:transparent;animation:pulse 1.1s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,107,.5)}100%{box-shadow:0 0 0 14px rgba(255,107,107,0)}}
+  .hint{font-size:12.5px;color:var(--mut);margin-top:8px}
+  .doc{background:#0b1017;border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre-wrap;
+    font-size:13px;line-height:1.62;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-height:60vh;overflow:auto}
+  .pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:99px;background:var(--panel2);
+    border:1px solid var(--line);color:var(--mut);margin:0 6px 6px 0}
+  .pill.leg{border-color:var(--brand);color:var(--brand)}
+  .route{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .route .step{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:13px}
+  .route .n{min-width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));
+    color:#052018;font-weight:800;display:grid;place-items:center;font-size:13px}
+  .route .ch{flex:1}.route .ch b{display:block;font-size:14.5px}
+  .route .ch small{color:var(--mut);font-size:12.5px}
+  .prazo{font-size:11.5px;color:var(--warn);font-weight:600;margin-top:5px;display:inline-block}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+  .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 10px}
+  .kpi b{display:block;font-size:18px}
+  .kpi small{color:var(--mut);font-size:11px}
+  .track .t{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .track .t:last-child{border-bottom:none}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--line);flex:0 0 auto}
+  .dot.done{background:var(--brand)} .dot.now{background:var(--warn);animation:pulse2 1.4s infinite}
+  @keyframes pulse2{0%{opacity:1}50%{opacity:.4}100%{opacity:1}}
+  .note{font-size:12.5px;color:var(--mut);background:var(--panel2);border:1px solid var(--line);
+    border-left:3px solid var(--warn);border-radius:8px;padding:11px 13px;margin-top:14px}
+  .price{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .plan{flex:1;min-width:180px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px}
+  .plan.hot{border-color:var(--brand)}
+  .plan h3{margin:0 0 3px;font-size:15px}
+  .plan .v{font-size:22px;font-weight:800;margin:6px 0}
+  .plan small{color:var(--mut);font-size:12.5px}
+  .foot{text-align:center;color:var(--mut);font-size:11.5px;margin-top:22px}
+  .hide{display:none}
+  .copybar{display:flex;gap:10px;margin-top:12px}
+  .copybar .btn{flex:1}
+  /* feedback */
+  .fab{position:fixed;right:16px;bottom:calc(16px + var(--safe-b));background:var(--accent);color:#04121f;border:none;
+    border-radius:99px;padding:13px 18px;font-weight:700;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.4);cursor:pointer;z-index:40}
+  .modal{position:fixed;inset:0;background:rgba(4,10,16,.7);display:none;place-items:center;z-index:50;padding:18px}
+  .modal.show{display:grid}
+  .sheet{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:440px;width:100%}
+  .sheet h3{margin:0 0 4px}
+  .stars{display:flex;gap:8px;justify-content:center;margin:14px 0;font-size:34px}
+  .star{cursor:pointer;filter:grayscale(1);opacity:.5;transition:.1s}
+  .star.on{filter:none;opacity:1}
+  .toast{position:fixed;left:50%;bottom:calc(78px + var(--safe-b));transform:translateX(-50%);background:var(--brand);
+    color:#052018;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demobar">🧪 Protótipo em teste — seus dados ficam só neste aparelho. Toque em “Feedback” e nos conte o que achou.</div>
+  <header class="top">
+    <div class="logo">R</div>
+    <div>
+      <h1 class="brand">Resolve Já</h1>
+      <div class="tag">Você só paga se recuperar. Nós redigimos, enviamos e perseguimos o prazo.</div>
+    </div>
+  </header>
+
+  <div class="stepper" id="stepper">
+    <div class="s on"></div><div class="s"></div><div class="s"></div><div class="s"></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <section id="step1">
+    <div class="card">
+      <h2>1. Qual é o problema?</h2>
+      <p class="sub">Escolha a área e conte o que aconteceu — digitando ou por voz.</p>
+      <label>Área do problema</label>
+      <div class="chips" id="catChips"></div>
+      <label>Tipo do problema</label>
+      <select id="ptype"><option value="">Selecione a área primeiro…</option></select>
+      <div class="grid2">
+        <div><label>Empresa reclamada</label><input id="company" placeholder="Ex.: Banco XYZ / Loja ABC"></div>
+        <div><label>Valor envolvido (R$)</label><input id="value" placeholder="Ex.: 349,90" inputmode="decimal"></div>
+      </div>
+      <div class="grid2">
+        <div><label>Data do ocorrido</label><input id="date" type="date"></div>
+        <div><label>Seu nome completo</label><input id="uname" placeholder="Para assinar a reclamação"></div>
+      </div>
+      <label>Relato do que aconteceu</label>
+      <div class="voicewrap">
+        <textarea id="story" placeholder="Ex.: Fui cobrado duas vezes na fatura pela mesma compra e o banco não estornou…"></textarea>
+        <button class="mic" id="mic" title="Falar">🎙️</button>
+      </div>
+      <div class="hint" id="micHint">Dica: toque no 🎙️ para falar. No iPhone, use o microfone do próprio teclado para ditar.</div>
+      <div class="actions"><button class="btn" id="toStep2">Analisar meu caso →</button></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="step2" class="hide">
+    <div class="card">
+      <h2>2. Análise do caso <span class="pill leg">CDC</span></h2>
+      <p class="sub">Cruzamos seu relato com o Código de Defesa do Consumidor.</p>
+      <div id="analysis"></div>
+      <div class="actions">
+        <button class="btn ghost" onclick="go(1)">← Voltar</button>
+        <button class="btn" id="toStep3">Gerar reclamação →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="step3" class="hide">
+    <div class="card">
+      <h2>3. Sua reclamação formal</h2>
+      <p class="sub">Pronta para enviar. Base legal citada automaticamente.</p>
+      <div class="doc" id="letter"></div>
+      <div class="copybar">
+        <button class="btn" id="copyBtn">Copiar</button>
+        <button class="btn ghost" id="shareBtn">Compartilhar</button>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" onclick="go(2)">← Voltar</button>
+        <button class="btn" id="toStep4">Onde enviar →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section id="step4" class="hide">
+    <div class="card">
+      <h2>4. Onde enviar (na ordem certa)</h2>
+      <p class="sub">Cada canal tem um prazo legal. Seguimos a escada até o estorno.</p>
+      <div class="route" id="route"></div>
+      <div class="note" id="deadlineNote"></div>
+    </div>
+    <div class="card">
+      <h2>Acompanhamento</h2>
+      <div class="kpis">
+        <div class="kpi"><b id="kValue">R$ 0</b><small>Em disputa</small></div>
+        <div class="kpi"><b id="kDeadline">—</b><small>Prazo</small></div>
+        <div class="kpi"><b id="kProb">—</b><small>Chance*</small></div>
+      </div>
+      <div class="track" id="track"></div>
+      <div class="note">*Estimativa ilustrativa do protótipo — não é garantia. O estorno depende da empresa/órgão.</div>
+    </div>
+    <div class="card">
+      <h2>Quanto custa</h2>
+      <p class="sub">Você só paga se recuperar.</p>
+      <div class="price">
+        <div class="plan hot"><h3>Sucesso (recomendado)</h3><div class="v" id="feeVal">—</div><small>20% do valor recuperado. Só cobramos após o dinheiro cair na sua conta.</small></div>
+        <div class="plan"><h3>Taxa fixa</h3><div class="v">R$ 9,90–29,90</div><small>Pague uma vez, independente do resultado.</small></div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" onclick="go(1)">Novo caso</button>
+        <button class="btn" onclick="openFb()">Dar meu feedback</button>
+      </div>
+    </div>
+    <div class="note"><b>Importante:</b> o Resolve Já organiza e envia reclamações administrativas. <b>Não é escritório de advocacia, não presta representação jurídica e não peticiona na Justiça.</b> Dados tratados conforme a LGPD, só para instruir sua reclamação.</div>
+  </section>
+
+  <div class="foot">Protótipo Resolve Já · dados só no seu navegador · base legal ilustrativa (CDC / órgãos)</div>
+</div>
+
+<button class="fab" onclick="openFb()">💬 Feedback</button>
+
+<!-- feedback modal -->
+<div class="modal" id="fbModal">
+  <div class="sheet">
+    <h3>O que você achou?</h3>
+    <p class="sub" style="color:var(--mut);font-size:14px;margin:4px 0 0">Seu retorno ajuda a melhorar o Resolve Já.</p>
+    <div class="stars" id="stars">
+      <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+    </div>
+    <label style="margin-top:0">Usaria de verdade? Pagaria por isso? O que faltou?</label>
+    <textarea id="fbText" placeholder="Escreva aqui…" style="min-height:90px"></textarea>
+    <div class="copybar" style="margin-top:14px">
+      <button class="btn ghost" onclick="closeFb()">Fechar</button>
+      <button class="btn" id="fbSend">Enviar feedback</button>
+    </div>
+    <div class="hint">Abre seu e-mail com o texto pronto para enviar.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+// >>> CONFIG: para onde vai o feedback dos testadores <<<
+const FEEDBACK_EMAIL="marcioddoamaral@icloud.com";
+
+const KB={
+  banco:{label:"Banco / Cartão",types:["Cobrança indevida / dobrada","Estorno não realizado","Tarifa ou juros abusivos","Débito não reconhecido / fraude","Empréstimo ou seguro não contratado"],
+    laws:[["Art. 6º, III","direito à informação clara e adequada sobre o serviço"],["Art. 14","responsabilidade objetiva por falha na prestação do serviço"],["Art. 42, parágrafo único","cobrança indevida gera devolução em dobro do valor pago"],["Art. 39, V","é vedado exigir vantagem manifestamente excessiva"]],
+    route:[["Ouvidoria do banco","Reclamação formal na ouvidoria (após 1º atendimento). Anote o protocolo.","até 10 dias úteis (Res. CMN 4.860)"],["consumidor.gov.br","Plataforma oficial e gratuita. A empresa é obrigada a responder.","até 10 dias"],["BACEN (RDR)","Registro de reclamação no Banco Central.","análise regulatória"],["Reclame AQUI","Pressão pública em paralelo.","resposta voluntária"]],prob:"Alta"},
+  telecom:{label:"Telecom",types:["Cobrança de serviço não contratado","Fatura acima do plano","Internet/sinal fora do contratado","Cancelamento não efetivado","Multa de fidelidade indevida"],
+    laws:[["Art. 6º, III","direito à informação clara sobre preço e características"],["Art. 20","responsabilidade por vício na prestação de serviço"],["Art. 35","descumprimento da oferta: exigir o cumprimento"],["Art. 42, parágrafo único","cobrança indevida gera devolução em dobro"]],
+    route:[["Central da operadora","Abrir reclamação e guardar o protocolo.","até 5 dias úteis (RGC/Anatel)"],["Anatel","Registrar reclamação regulatória.","até 5 dias úteis"],["consumidor.gov.br","Reclamação oficial e gratuita.","até 10 dias"],["Reclame AQUI","Pressão em paralelo.","resposta voluntária"]],prob:"Alta"},
+  aereo:{label:"Aéreo / Viagem",types:["Voo cancelado ou atrasado","Bagagem extraviada / danificada","Reembolso não pago","Overbooking / negativa de embarque","Cobrança indevida de taxa"],
+    laws:[["Art. 6º, VI","direito à efetiva reparação de danos"],["Art. 14","responsabilidade objetiva por falha do transporte"],["Art. 20","vício na prestação: reexecução, restituição ou abatimento"],["Res. ANAC 400","assistência e reacomodação/reembolso em irregularidade"]],
+    route:[["SAC da companhia","Reclamação formal e protocolo.","até 5 dias úteis"],["consumidor.gov.br","Reclamação oficial e gratuita.","até 10 dias"],["ANAC","Reclamação regulatória.","análise regulatória"],["Reclame AQUI","Pressão em paralelo.","resposta voluntária"]],prob:"Média"},
+  ecommerce:{label:"Compras / E-commerce",types:["Produto não entregue","Produto com defeito","Arrependimento (7 dias)","Estorno de compra cancelada","Propaganda enganosa"],
+    laws:[["Art. 18","vício do produto: sanar em 30 dias, senão troca/devolução/abatimento"],["Art. 35","descumprimento da oferta: cumprimento, equivalente ou devolução"],["Art. 49","arrependimento em até 7 dias na compra fora do estabelecimento"],["Art. 26","prazo p/ reclamar de vício aparente: 30 dias (não durável) / 90 (durável)"]],
+    route:[["SAC / Ouvidoria da loja","Reclamação formal e protocolo.","varia (guardar prazo prometido)"],["consumidor.gov.br","Reclamação oficial e gratuita.","até 10 dias"],["Reclame AQUI","Pressão em paralelo.","resposta voluntária"],["Procon","Órgão de defesa do consumidor.","análise administrativa"]],prob:"Alta"},
+  outro:{label:"Outro serviço",types:["Cobrança indevida","Serviço não prestado","Descumprimento de contrato","Dificuldade de cancelamento","Propaganda enganosa"],
+    laws:[["Art. 6º, III","direito à informação clara e adequada"],["Art. 14","responsabilidade objetiva por falha do serviço"],["Art. 39","vedação a práticas abusivas"],["Art. 42, parágrafo único","cobrança indevida gera devolução em dobro"]],
+    route:[["SAC / Ouvidoria","Reclamação formal e protocolo.","varia"],["consumidor.gov.br","Reclamação oficial e gratuita.","até 10 dias"],["Reclame AQUI","Pressão em paralelo.","resposta voluntária"],["Procon","Órgão de defesa do consumidor.","análise administrativa"]],prob:"Média"}
+};
+
+const state={cat:"",ptype:"",company:"",value:"",date:"",uname:"",story:""};
+const $=id=>document.getElementById(id);
+
+const catChips=$("catChips");
+Object.keys(KB).forEach(k=>{const c=document.createElement("div");c.className="chip";c.textContent=KB[k].label;
+  c.onclick=()=>{state.cat=k;[...catChips.children].forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
+    const sel=$("ptype");sel.innerHTML="";KB[k].types.forEach(t=>{const o=document.createElement("option");o.textContent=t;o.value=t;sel.appendChild(o);});state.ptype=KB[k].types[0];};
+  catChips.appendChild(c);});
+$("ptype").onchange=e=>state.ptype=e.target.value;
+
+// voz
+let rec=null,recording=false;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+if(SR&&!isIOS){rec=new SR();rec.lang="pt-BR";rec.interimResults=true;rec.continuous=true;let base="";
+  rec.onresult=e=>{let t="";for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;$("story").value=(base+" "+t).trim();state.story=$("story").value;};
+  rec.onend=()=>{recording=false;$("mic").classList.remove("rec");};
+  $("mic").onclick=()=>{if(recording){rec.stop();return;}base=$("story").value;try{rec.start();recording=true;$("mic").classList.add("rec");$("micHint").textContent="Ouvindo… fale naturalmente. Toque de novo para parar.";}catch(e){}};
+}else{$("mic").onclick=()=>{$("story").focus();toast(isIOS?"Use o 🎤 do teclado do iPhone":"Digite seu relato");};
+  $("micHint").textContent=isIOS?"No iPhone: toque no campo e use o 🎤 do teclado para ditar.":"Transcrição por voz indisponível aqui — pode digitar.";}
+
+function go(n){[1,2,3,4].forEach(i=>$("step"+i).classList.add("hide"));$("step"+n).classList.remove("hide");
+  [...$("stepper").children].forEach((s,i)=>s.classList.toggle("on",i<n));window.scrollTo({top:0,behavior:"smooth"});}
+
+function collect(){state.company=$("company").value.trim();state.value=$("value").value.trim();state.date=$("date").value;
+  state.uname=$("uname").value.trim();state.story=$("story").value.trim();if(!state.ptype)state.ptype=$("ptype").value;}
+
+$("toStep2").onclick=()=>{collect();if(!state.cat){toast("Escolha a área do problema.");return;}if(!state.story){toast("Conte o que aconteceu.");return;}renderAnalysis();go(2);};
+
+function rootCause(){const t=(state.ptype||"").toLowerCase();
+  if(t.includes("dobrada")||t.includes("indevida"))return "A cobrança foi lançada sem lastro em contratação válida — falha de conferência do fornecedor, que gera direito à devolução.";
+  if(t.includes("estorno")||t.includes("reembolso")||t.includes("cancelada"))return "O fornecedor recebeu mas não processou a devolução no prazo — inadimplemento de obrigação já reconhecida.";
+  if(t.includes("não contratado")||t.includes("fidelidade")||t.includes("seguro"))return "Serviço/cobrança imposto sem consentimento expresso — venda casada ou cobrança sem contratação.";
+  if(t.includes("defeito")||t.includes("vício")||t.includes("não entregue")||t.includes("extraviada")||t.includes("danificada"))return "O produto/serviço não foi entregue conforme prometido — vício/inadimplemento que exige reparação.";
+  if(t.includes("atras")||t.includes("cancelado")||t.includes("overbooking"))return "Falha operacional descumpriu o serviço contratado — dever de assistência e reparação.";
+  return "O fornecedor descumpriu o contratado ou cobrou indevidamente — falha que autoriza correção e reparação.";}
+
+function renderAnalysis(){const kb=KB[state.cat];
+  const lawsFull=kb.laws.map(l=>`<div style="margin:6px 0"><b style="color:var(--brand)">${l[0]}</b> — ${l[1]}</div>`).join("");
+  $("analysis").innerHTML=`<div style="margin-bottom:12px"><small style="color:var(--mut)">Área</small><div><b>${kb.label}</b> · ${state.ptype||"—"}</div></div>
+    <div style="margin-bottom:12px"><small style="color:var(--mut)">Empresa</small><div><b>${state.company||"(não informada)"}</b> · valor R$ ${state.value||"—"}</div></div>
+    <div style="margin-bottom:14px"><small style="color:var(--mut)">Causa-raiz (motor dos 5 Porquês)</small><div>${rootCause()}</div></div>
+    <div style="margin-bottom:6px"><small style="color:var(--mut)">Base legal identificada</small></div><div>${lawsFull}</div>`;}
+
+$("toStep3").onclick=()=>{renderLetter();go(3);};
+function fmtDate(d){if(!d)return"[data]";const p=d.split("-");return`${p[2]}/${p[1]}/${p[0]}`;}
+function renderLetter(){const kb=KB[state.cat];const laws=kb.laws.map(l=>l[0]).join(", ");
+  const lawLines=kb.laws.map(l=>`   • ${l[0]} do CDC — ${l[1]};`).join("\n");
+  const valNum=parseFloat((state.value||"").replace(/\./g,"").replace(",","."))||0;
+  const dobro=valNum?` (ou R$ ${(valNum*2).toLocaleString('pt-BR',{minimumFractionDigits:2})} em dobro, se aplicável o art. 42)`:"";
+  const letter=`RECLAMAÇÃO FORMAL — DEFESA DO CONSUMIDOR
+
+À empresa: ${state.company||"[Empresa]"}
+Consumidor(a): ${state.uname||"[Seu nome]"}
+Assunto: ${state.ptype||"Reclamação de consumo"}
+Data do ocorrido: ${fmtDate(state.date)}
+Valor envolvido: R$ ${state.value||"[valor]"}
+
+1. DOS FATOS
+${state.story||"[descrição dos fatos]"}
+
+2. DA ANÁLISE
+Trata-se de ${(state.ptype||"falha na relação de consumo").toLowerCase()}. ${rootCause()}
+
+3. DO DIREITO
+A conduta viola o Código de Defesa do Consumidor, em especial:
+${lawLines}
+
+4. DO PEDIDO
+Diante do exposto, requer-se:
+   a) a imediata correção/regularização do problema relatado;
+   b) o estorno/ressarcimento integral de R$ ${state.value||"[valor]"}${dobro};
+   c) resposta formal com número de protocolo no prazo legal.
+
+Aguarda-se solução no prazo, sob pena de registro nos órgãos competentes (consumidor.gov.br, ${kb.route.slice(-2).map(r=>r[0]).join(", ")}).
+
+${state.uname||"[Seu nome]"}
+Fundamentação: arts. ${laws} do CDC (Lei 8.078/90).`;
+  $("letter").textContent=letter;window._letter=letter;}
+
+$("copyBtn").onclick=()=>{navigator.clipboard.writeText(window._letter||"").then(()=>toast("Reclamação copiada!"));};
+$("shareBtn").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Reclamação — Resolve Já",text:window._letter||""});}catch(e){}}else{navigator.clipboard.writeText(window._letter||"").then(()=>toast("Copiado — cole onde quiser"));}};
+
+$("toStep4").onclick=()=>{renderRoute();go(4);};
+function renderRoute(){const kb=KB[state.cat];
+  $("route").innerHTML=kb.route.map((r,i)=>`<div class="step"><div class="n">${i+1}</div><div class="ch"><b>${r[0]}</b><small>${r[1]}</small><span class="prazo">⏱ ${r[2]}</span></div></div>`).join("");
+  $("deadlineNote").innerHTML=`Começamos pela <b>${kb.route[0][0]}</b> e só subimos a escada se não houver solução no prazo. Cada protocolo vira prova para o próximo canal.`;
+  $("kValue").textContent="R$ "+(state.value||"0");$("kDeadline").textContent=kb.route[0][2].replace(/\(.*\)/,"").trim();$("kProb").textContent=kb.prob;
+  const valNum=parseFloat((state.value||"").replace(/\./g,"").replace(",","."))||0;
+  $("feeVal").textContent=valNum?("R$ "+(valNum*0.2).toLocaleString('pt-BR',{minimumFractionDigits:2})):"20%";
+  const steps=["Caso recebido e analisado","Reclamação gerada e revisada",`Enviada à ${kb.route[0][0]}`,"Aguardando resposta no prazo","Estorno / resolução"];
+  $("track").innerHTML=steps.map((s,i)=>`<div class="t"><span class="dot ${i<2?'done':i===2?'now':''}"></span><div>${s}${i===2?' <small style="color:var(--warn)">← agora</small>':''}</div></div>`).join("");}
+
+// feedback
+let fbRating=0;
+document.querySelectorAll("#stars .star").forEach(s=>{s.onclick=()=>{fbRating=+s.dataset.v;
+  document.querySelectorAll("#stars .star").forEach(x=>x.classList.toggle("on",+x.dataset.v<=fbRating));};});
+function openFb(){$("fbModal").classList.add("show");}
+function closeFb(){$("fbModal").classList.remove("show");}
+$("fbModal").onclick=e=>{if(e.target===$("fbModal"))closeFb();};
+$("fbSend").onclick=()=>{const txt=$("fbText").value.trim();
+  const body=`Nota: ${fbRating||"-"}/5%0D%0A%0D%0AComentário:%0D%0A${encodeURIComponent(txt)}%0D%0A%0D%0A(Caso testado: ${encodeURIComponent((KB[state.cat]&&KB[state.cat].label)||"-")} / ${encodeURIComponent(state.ptype||"-")})`;
+  window.location.href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Feedback Resolve Já")}&body=${body}`;closeFb();toast("Obrigado pelo feedback!");};
+
+let tT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),1800);}
+</script>
+</body>
+</html>
